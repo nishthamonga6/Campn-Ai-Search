@@ -79,3 +79,14 @@ dialog p{margin:8px 0}
 .sh-table th{position:sticky;top:0;background:var(--panel);color:var(--mute);font-weight:500}
 .sh-table td.num,.sh-table th.num{text-align:right}
 .sh-table a{color:var(--hotink)}
+.icon-btn{position:relative;min-width:56px;min-height:56px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn .dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--hot)}
+.sh-list li.on{border-color:var(--hot)}
+.sh-name{min-width:0;flex:1}
+.sh-name b{overflow-wrap:anywhere}
+.sh-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sh-acts button{min-height:36px;font-size:14px;padding:0 12px}
+.sh-acts button.sel{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+.sh-acts button.del{color:var(--hotink)}
+.sh-edit{display:flex;gap:6px;margin-top:6px}
+.sh-edit input{flex:1;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px;color:var(--ink)}

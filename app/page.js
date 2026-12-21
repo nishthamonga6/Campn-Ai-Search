@@ -11,8 +11,14 @@ export default function Page() {
     if (started.current) return;
     started.current = true;
     const search = initSearch();
-    initUpload({ onDone: search.reload });
-    initSheets();
+    initUpload({
+      // after an upload, search just the sheet that was uploaded (or all of them if several were)
+      onDone: async (sheets) => {
+        await search.reload();
+        search.setSheet(sheets.length === 1 ? sheets[0] : "");
+      },
+    });
+    initSheets({ search });
   }, []);
 
   return (
@@ -25,7 +31,10 @@ export default function Page() {
           <button className="go" type="submit">Search</button>
           <button type="button" id="clear">Clear</button>
           <button type="button" id="up-open">Upload sheets</button>
-          <button type="button" id="sh-open">Sheets</button>
+          <button type="button" id="sh-open" className="icon-btn" aria-label="Sheets" title="Sheets: select, view, rename or delete">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5" /><path d="M3 9h18M3 15h18M9 3v18" /></svg>
+            <span className="dot" id="sh-dot" hidden></span>
+          </button>
         </form>
         <div className="ex" id="examples"></div>
         <div id="status" className="muted" role="status"></div>
@@ -33,6 +42,7 @@ export default function Page() {
 
       <section className="band" style={{ paddingTop: 0 }}><div className="wrap">
         <div className="filters" id="filters">
+          <label>Sheet<select id="f-sheet" defaultValue=""><option value="">All sheets</option></select></label>
           <label>Region<select id="f-region" defaultValue=""><option value="">Any</option></select></label>
           <label>Niche<select id="f-niche" defaultValue=""><option value="">Any</option></select></label>
           <label>Platform<select id="f-platform" defaultValue=""><option value="">Any</option><option>Instagram</option><option>YouTube</option></select></label>
@@ -81,7 +91,7 @@ export default function Page() {
       <dialog id="sh-dialog" aria-labelledby="sh-title">
         <h2 id="sh-title" style={{ fontSize: 24 }}>Uploaded sheets</h2>
         <div id="sh-body"><p className="muted">Loading…</p></div>
-        <div className="acts"><button type="button" id="sh-back" hidden>All sheets</button><button type="button" id="sh-close">Close</button></div>
+        <div className="acts"><button type="button" id="sh-back" hidden>Back to sheets</button><button type="button" id="sh-close">Close</button></div>
       </dialog>
     </>
   );
