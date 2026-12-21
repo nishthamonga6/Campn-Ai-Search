@@ -53,3 +53,18 @@ aside{position:sticky;top:12px}
 aside ol{padding-left:20px;margin:8px 0;font-size:14px;max-height:50vh;overflow:auto}
 #more{margin-top:12px;width:100%}
 .empty{padding:28px;text-align:center}
+
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:20px}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog p{margin:8px 0}
+.linkish{min-height:0;padding:0;border:0;background:none;color:var(--hotink);text-decoration:underline;font-size:inherit}
+.up-field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);margin-top:14px}
+.up-field input{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 10px;color:var(--ink)}
+.up-check{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+.up-mode{border:0;padding:0;margin:14px 0 0}
+.up-file{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.up-cols{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.up-cols span{background:var(--chip);color:var(--hotink);border-radius:12px;padding:2px 10px;font-size:13px}
+.up-warn{color:var(--hotink);font-weight:500;margin-top:6px}
+#up-go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+#up-go:disabled{opacity:.5;cursor:not-allowed}

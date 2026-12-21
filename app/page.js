@@ -2,13 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { initSearch } from "@/lib/search-ui";
+import { initUpload } from "@/lib/upload-ui";
 
 export default function Page() {
   const started = useRef(false);
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    initSearch();
+    const search = initSearch();
+    initUpload({ onDone: search.reload });
   }, []);
 
   return (
@@ -20,6 +22,7 @@ export default function Page() {
           <input id="query" type="search" autoComplete="off" placeholder="e.g. Delhi lifestyle girls under 10k, 5k–30k followers" aria-label="Describe the creators you need" />
           <button className="go" type="submit">Search</button>
           <button type="button" id="clear">Clear</button>
+          <button type="button" id="up-open">Upload sheets</button>
         </form>
         <div className="ex" id="examples"></div>
         <div id="status" className="muted" role="status"></div>
@@ -57,8 +60,22 @@ export default function Page() {
             <p className="muted" id="sl-msg" role="status"></p>
           </aside>
         </div>
-        <p className="muted" style={{ marginTop: 28 }}>Snapshot of the Creator Database sheet: rates are internal (creator-side) costs from past campaigns and may be out of date. City and niche marked “from address”, “from tab name” or “from campaign name” were worked out, not typed in, so check them. Phone numbers and emails stay in the Creator Database sheet.</p>
+        <p className="muted" style={{ marginTop: 28 }}>Rates are internal (creator-side) costs from past campaigns and may be out of date. Cities marked “from address” were worked out from an address, not typed in, so check them. Phone numbers and emails are not imported; they stay in your sheets.</p>
       </div></main>
+      <dialog id="up-dialog" aria-labelledby="up-title">
+        <h2 id="up-title" style={{ fontSize: 24 }}>Upload creator sheets</h2>
+        <p className="muted">CSV files. Columns are matched by their heading, for example Name, Handle, Profile link, Platform, City, Region, Niche, Gender, Language, Followers, Avg views, Non-collab reel, Collab reel, UGC, YT short, Negotiated, Status, Campaign, Live link. A file can hold several tables, each with its own header row. Other columns, including phone numbers and emails, are not imported. A creator who appears in several rows or files is merged into one, with their campaigns added together. <button type="button" className="linkish" id="up-template">Download a template</button></p>
+        <label className="up-field">CSV files<input id="up-files" type="file" accept=".csv,text/csv" multiple /></label>
+        <label className="up-check"><input id="up-fname" type="checkbox" defaultChecked /> When a row has no niche, use the sheet’s tab name (for example “Influencer Data - Tech.csv” → tech)</label>
+        <fieldset className="up-mode"><legend className="muted">What to do with the creators already saved</legend>
+          <label className="up-check"><input type="radio" name="up-mode" value="merge" defaultChecked /> Add to them (same handle → updated)</label>
+          <label className="up-check"><input type="radio" name="up-mode" value="replace" /> Replace all of them</label>
+        </fieldset>
+        <label className="up-field">Upload password<input id="up-pass" type="password" autoComplete="current-password" /></label>
+        <div id="up-preview"></div>
+        <p className="muted" id="up-msg" role="status"></p>
+        <div className="acts"><button type="button" className="go" id="up-go" disabled>Import</button><button type="button" id="up-cancel">Close</button></div>
+      </dialog>
     </>
   );
 }
