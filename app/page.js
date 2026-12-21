@@ -21,7 +21,7 @@ export default function Page() {
         <h1>Find creators for the next campaign</h1>
         <p className="muted" id="meta">Loading the creator database…</p>
         <form className="q" id="qform">
-          <input id="query" type="search" autoComplete="off" placeholder="e.g. Delhi lifestyle girls under 10k, 5k–30k followers" aria-label="Describe the creators you need" />
+          <input id="query" type="search" autoComplete="off" placeholder="e.g. Delhi lifestyle creators under 10k, or a name" aria-label="Describe the creators you need" />
           <button className="go" type="submit">Search</button>
           <button type="button" id="clear">Clear</button>
           <button type="button" id="up-open">Upload sheets</button>
