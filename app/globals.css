@@ -68,3 +68,14 @@ dialog p{margin:8px 0}
 .up-warn{color:var(--hotink);font-weight:500;margin-top:6px}
 #up-go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
 #up-go:disabled{opacity:.5;cursor:not-allowed}
+
+/* sheets dialog */
+#sh-dialog{width:min(900px,calc(100% - 32px))}
+.sh-list{list-style:none;padding:0;margin:12px 0 0}
+.sh-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.sh-wrap{overflow:auto;max-height:60dvh;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.sh-table{width:100%;border-collapse:collapse;font-size:13px}
+.sh-table th,.sh-table td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sh-table th{position:sticky;top:0;background:var(--panel);color:var(--mute);font-weight:500}
+.sh-table td.num,.sh-table th.num{text-align:right}
+.sh-table a{color:var(--hotink)}

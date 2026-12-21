@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 const MAX_RECORDS_PER_REQUEST = 1000;
 
 // Receives creators parsed from CSV in the browser, in batches.
-// body: { mode: "merge" | "replace", first: bool, last: bool, records: [...] }
+// body: { mode: "merge" | "replace", first: bool, last: bool, records: [...], sheets: ["sheet name", ...] (with last) }
 export async function POST(req) {
   let body;
   try { body = await req.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
@@ -21,7 +21,7 @@ export async function POST(req) {
     const col = db.collection("creators");
     if (body.first) {
       await col.createIndex({ key: 1 }, { unique: true });
-      if (mode === "replace") await col.deleteMany({});
+      if (mode === "replace") await Promise.all([col.deleteMany({}), db.collection("sheets").deleteMany({})]);
     }
 
     const base = Date.now() * 1000;
@@ -32,7 +32,7 @@ export async function POST(req) {
     records.forEach((r, i) => {
       const s = sanitize(r);
       if (!s) return;
-      const { cp = [], st, c, cs, r: region, ni, ns, ...fields } = s.data;
+      const { cp = [], sh = [], st, c, cs, r: region, ni, ns, ...fields } = s.data;
       const set = {};
       for (const [k, v] of Object.entries(fields)) set[k] = lit(v);
       if (st) set.st = { $cond: [{ $eq: ["$st", "Executed"] }, "Executed", lit(st)] };
@@ -62,6 +62,7 @@ export async function POST(req) {
         if (ns) set.ns = { $cond: [{ $eq: ["$ns", "Recorded"] }, "Recorded", lit(ns)] };
       }
       set.cp = { $setUnion: [{ $ifNull: ["$cp", []] }, lit(cp)] };
+      set.sh = { $setUnion: [{ $ifNull: ["$sh", []] }, lit(sh)] };
       set._i = { $ifNull: ["$_i", base + i] };
       ops.push({ updateOne: { filter: { key: s.key }, update: [{ $set: set }], upsert: true } });
     });
@@ -73,9 +74,18 @@ export async function POST(req) {
       updated = res.matchedCount;
     }
     if (body.last) {
+      const now = new Date().toISOString();
+      const sheets = Array.isArray(body.sheets)
+        ? [...new Set(body.sheets.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, 200)))].slice(0, 100)
+        : [];
+      if (sheets.length) {
+        await db.collection("sheets").bulkWrite(sheets.map((name) => ({
+          updateOne: { filter: { _id: name }, update: { $set: { uploadedAt: now } }, upsert: true },
+        })));
+      }
       await db.collection("meta").updateOne(
         { _id: "creators" },
-        { $set: { updatedAt: new Date().toISOString() } },
+        { $set: { updatedAt: now } },
         { upsert: true }
       );
     }

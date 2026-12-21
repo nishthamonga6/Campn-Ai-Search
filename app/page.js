@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { initSearch } from "@/lib/search-ui";
 import { initUpload } from "@/lib/upload-ui";
+import { initSheets } from "@/lib/sheets-ui";
 
 export default function Page() {
   const started = useRef(false);
@@ -11,6 +12,7 @@ export default function Page() {
     started.current = true;
     const search = initSearch();
     initUpload({ onDone: search.reload });
+    initSheets();
   }, []);
 
   return (
@@ -23,6 +25,7 @@ export default function Page() {
           <button className="go" type="submit">Search</button>
           <button type="button" id="clear">Clear</button>
           <button type="button" id="up-open">Upload sheets</button>
+          <button type="button" id="sh-open">Sheets</button>
         </form>
         <div className="ex" id="examples"></div>
         <div id="status" className="muted" role="status"></div>
@@ -74,6 +77,11 @@ export default function Page() {
         <div id="up-preview"></div>
         <p className="muted" id="up-msg" role="status"></p>
         <div className="acts"><button type="button" className="go" id="up-go" disabled>Import</button><button type="button" id="up-cancel">Close</button></div>
+      </dialog>
+      <dialog id="sh-dialog" aria-labelledby="sh-title">
+        <h2 id="sh-title" style={{ fontSize: 24 }}>Uploaded sheets</h2>
+        <div id="sh-body"><p className="muted">Loading…</p></div>
+        <div className="acts"><button type="button" id="sh-back" hidden>All sheets</button><button type="button" id="sh-close">Close</button></div>
       </dialog>
     </>
   );
