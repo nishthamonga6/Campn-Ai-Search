@@ -1,26 +1,17 @@
-import { timingSafeEqual, createHash } from "node:crypto";
 import { getDb } from "@/lib/mongodb";
 import { sanitize } from "@/lib/creators";
 
 export const dynamic = "force-dynamic";
 
 const MAX_RECORDS_PER_REQUEST = 1000;
-const hash = (s) => createHash("sha256").update(String(s)).digest();
 
 // Receives creators parsed from CSV in the browser, in batches.
-// body: { password, mode: "merge" | "replace", first: bool, last: bool, records: [...] }
+// body: { mode: "merge" | "replace", first: bool, last: bool, records: [...] }
 export async function POST(req) {
-  const expected = process.env.UPLOAD_PASSWORD;
-  if (!expected) {
-    return Response.json({ error: "Uploads are switched off. Set UPLOAD_PASSWORD in the environment variables." }, { status: 503 });
-  }
   let body;
   try { body = await req.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
-  if (!timingSafeEqual(hash(body?.password ?? ""), hash(expected))) {
-    return Response.json({ error: "Wrong upload password." }, { status: 401 });
-  }
-  const mode = body.mode === "replace" ? "replace" : "merge";
-  const records = Array.isArray(body.records) ? body.records : [];
+  const mode = body?.mode === "replace" ? "replace" : "merge";
+  const records = Array.isArray(body?.records) ? body.records : [];
   if (records.length > MAX_RECORDS_PER_REQUEST) {
     return Response.json({ error: `Send at most ${MAX_RECORDS_PER_REQUEST} creators per request.` }, { status: 413 });
   }

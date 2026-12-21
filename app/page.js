@@ -71,7 +71,6 @@ export default function Page() {
           <label className="up-check"><input type="radio" name="up-mode" value="merge" defaultChecked /> Add to them (same handle → updated)</label>
           <label className="up-check"><input type="radio" name="up-mode" value="replace" /> Replace all of them</label>
         </fieldset>
-        <label className="up-field">Upload password<input id="up-pass" type="password" autoComplete="current-password" /></label>
         <div id="up-preview"></div>
         <p className="muted" id="up-msg" role="status"></p>
         <div className="acts"><button type="button" className="go" id="up-go" disabled>Import</button><button type="button" id="up-cancel">Close</button></div>

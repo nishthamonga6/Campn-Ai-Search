@@ -8,7 +8,7 @@ A Next.js app for searching the creator database. You can filter by city, niche,
 
 ## Uploading sheets
 
-Click **Upload sheets**, choose one or more `.csv` files, check the preview, enter the upload password and click **Import**.
+Click **Upload sheets**, choose one or more `.csv` files, check the preview and click **Import**.
 
 - **Column matching:** columns are matched by their heading, and the wording doesn't need to be exact. For example, "Creator Name", "Instagram Handle", "Followers", "Category" and "Collab Reel Rate" all work. Use **Download a template** to see every column the importer understands.
 - **Recognised columns:** Name, Handle, Profile link, Platform, City, Region, Niche, Gender, Language, Followers, Avg views, Non-collab reel, Collab reel, UGC, YT short, Negotiated, Status, Campaign, Live link. A column called just "Rate" or "Cost" is treated as a rate with no deliverable named.
@@ -26,10 +26,10 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-`.env.local` needs `MONGODB_URI`, `MONGODB_DB` and `UPLOAD_PASSWORD`. `ANTHROPIC_API_KEY` is optional. See `.env.example`.
+`.env.local` needs `MONGODB_URI` and `MONGODB_DB`. `ANTHROPIC_API_KEY` is optional. See `.env.example`.
 
 ## Deploy on Vercel
 
 1. Import this repo in Vercel. Keep the default settings.
-2. Under **Settings → Environment Variables**, add `MONGODB_URI`, `MONGODB_DB` = `campnai`, and `UPLOAD_PASSWORD`. Add `ANTHROPIC_API_KEY` too if you want Claude to read briefs. Then redeploy.
+2. Under **Settings → Environment Variables**, add `MONGODB_URI`, and `MONGODB_DB` = `campnai`. Add `ANTHROPIC_API_KEY` too if you want Claude to read briefs. Then redeploy.
 3. In MongoDB Atlas, open **Network Access** and allow `0.0.0.0/0`, so Vercel can connect.
