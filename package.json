@@ -1,0 +1,18 @@
+{
+  "name": "campnai-creator-search",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --env-file=.env.local scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "mongodb": "^7.10.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

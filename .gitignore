@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env
+.env*.local
+.vercel
+.DS_Store
+
+# internal creator data (rates, campaigns) - load into MongoDB with `npm run seed`, keep out of the public repo
+data/
