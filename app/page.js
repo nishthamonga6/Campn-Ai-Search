@@ -57,7 +57,7 @@ export default function Page() {
             <p className="muted" id="sl-msg" role="status"></p>
           </aside>
         </div>
-        <p className="muted" style={{ marginTop: 28 }}>Data from the Creator Database (stored in MongoDB): rates are internal (creator-side) costs from past campaigns and may be out of date. City and niche marked “from address”, “from tab name” or “from campaign name” were worked out, not typed in, so check them. Phone numbers and emails stay in the Creator Database sheet.</p>
+        <p className="muted" style={{ marginTop: 28 }}>Snapshot of the Creator Database sheet: rates are internal (creator-side) costs from past campaigns and may be out of date. City and niche marked “from address”, “from tab name” or “from campaign name” were worked out, not typed in, so check them. Phone numbers and emails stay in the Creator Database sheet.</p>
       </div></main>
     </>
   );
